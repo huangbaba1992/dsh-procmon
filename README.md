@@ -2,7 +2,51 @@
 
 从 DSH 左侧栏进入「进程监视」。支持 macOS，无需安装额外依赖。
 
-## 使用
+## 安装
+
+仓库当前为私有仓库，本机需要能访问它的 GitHub 账号（以后若改为公开仓库，可跳过下面的 `gh auth` 两步）。需要可用的 DeepSeek Harness，并且当前会话能使用 `plugin_manager` 工具（标准、PTC、Creator 预设默认启用）。
+
+先在终端配置 Git 凭据，让 pnpm 能克隆私有仓库：
+
+```bash
+gh auth login
+gh auth setup-git
+```
+
+然后在 DSH 里直接说：
+
+> 用 plugin_manager 的 install_bundle 安装 github:huangbaba1992/dsh-procmon
+
+对应的工具参数是：
+
+```json
+{ "action": "install_bundle", "target": "github:huangbaba1992/dsh-procmon" }
+```
+
+也可以用本机的 `dsh` 命令行（把 `desktop` 换成你的 profile 名）：
+
+```bash
+dsh plugin --profile desktop add github:huangbaba1992/dsh-procmon
+```
+
+从本地源码目录安装（开发时）：
+
+```bash
+git clone https://github.com/huangbaba1992/dsh-procmon.git
+```
+
+然后在 DSH 里说：用 plugin_manager 的 install_bundle 安装 `/绝对路径/dsh-procmon`。
+
+安装完成后，如果左侧栏没有出现「进程监视」，重启 DSH 桌面端或刷新页面。
+
+## 用法
+
+1. 在 DSH 左侧栏点「进程监视」。
+2. 看顶部的 CPU、内存和 1 分钟平均负载趋势，在进程表中按 CPU 或内存排序，或按名称、用户名、PID 搜索。
+3. 用方向键、Home、End 定位进程，按空格或回车选中，在底部查看所选进程详情。
+4. 选中用户进程后可以点「结束进程」；确认框展示完整进程路径，默认聚焦「取消」。请先保存目标应用的工作。
+
+### 面板与操作
 
 - 面板默认每 2 秒刷新一次，可调为 5 秒或 10 秒。页面隐藏或暂停时停止自动请求，仍可手动刷新。
 - CPU、内存和 1 分钟平均负载各显示最近 30 次不同快照的趋势。横轴按采样次数等距排列，CPU 和内存纵轴为 0–100%，负载按窗口峰值缩放。历史仅保存在当前面板内存中。
