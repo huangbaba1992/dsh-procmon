@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Process Monitor",
+    "description": "Track CPU, memory and load trends. Sort, search and select processes with the keyboard, and adjust the refresh interval."
+  }
+}
